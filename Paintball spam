@@ -1,0 +1,221 @@
+-- cxyro dumper: https://discord.gg/WW8Qm77dhF
+
+local CoreGui          = game:GetService("CoreGui")
+local Players          = game:GetService("Players")
+local RunService       = game:GetService("RunService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local LocalPlayer      = Players.LocalPlayer
+local Packages         = ReplicatedStorage:WaitForChild("Packages")
+local UseItemRemote    = Packages:WaitForChild("Net"):WaitForChild("RE/UseItem")
+
+-- Remove old UI
+if CoreGui:FindFirstChild("TuzzyScriptsUI") then
+    CoreGui.TuzzyScriptsUI:Destroy()
+end
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "TuzzyScriptsUI"
+ScreenGui.Parent = CoreGui
+ScreenGui.ResetOnSpawn = false
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+-- Main Frame
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Size = UDim2.new(0, 238, 0, 108)
+MainFrame.Position = UDim2.new(0, 100, 0, 200)
+MainFrame.BackgroundColor3 = Color3.fromRGB(18, 18, 18)
+MainFrame.BorderSizePixel = 0
+MainFrame.Active = true
+MainFrame.Draggable = true
+MainFrame.Parent = ScreenGui
+
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0, 9)
+MainCorner.Parent = MainFrame
+
+-- Imagen de fondo
+local BackgroundImage = Instance.new("ImageLabel")
+BackgroundImage.Name = "Background"
+BackgroundImage.Size = UDim2.new(1, 0, 1, 0)
+BackgroundImage.Position = UDim2.new(0, 0, 0, 0)
+BackgroundImage.BackgroundTransparency = 1
+BackgroundImage.Image = "rbxassetid://97450276859856"
+BackgroundImage.ScaleType = Enum.ScaleType.Crop
+BackgroundImage.Parent = MainFrame
+
+local ImageCorner = Instance.new("UICorner")
+ImageCorner.CornerRadius = UDim.new(0, 9)
+ImageCorner.Parent = BackgroundImage
+
+-- Borde con gradient (solo el borde)
+local BorderFrame = Instance.new("Frame")
+BorderFrame.Name = "Border"
+BorderFrame.Size = UDim2.new(1, 2, 1, 2)
+BorderFrame.Position = UDim2.new(0, -1, 0, -1)
+BorderFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+BorderFrame.BorderSizePixel = 0
+BorderFrame.ZIndex = 0
+BorderFrame.Parent = MainFrame
+
+local BorderCorner = Instance.new("UICorner")
+BorderCorner.CornerRadius = UDim.new(0, 10)
+BorderCorner.Parent = BorderFrame
+
+local BorderGradient = Instance.new("UIGradient")
+BorderGradient.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
+    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(100, 100, 100)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(20, 20, 20))
+})
+BorderGradient.Rotation = 40
+BorderGradient.Parent = BorderFrame
+
+-- Title Bar
+local TitleBar = Instance.new("Frame")
+TitleBar.Name = "TitleBar"
+TitleBar.Size = UDim2.new(1, 0, 0, 31)
+TitleBar.BackgroundColor3 = Color3.fromRGB(26, 26, 26)
+TitleBar.BackgroundTransparency = 0.25
+TitleBar.BorderSizePixel = 0
+TitleBar.Parent = MainFrame
+
+local TitleCorner = Instance.new("UICorner")
+TitleCorner.CornerRadius = UDim.new(0, 9)
+TitleCorner.Parent = TitleBar
+
+local TitleFix = Instance.new("Frame")
+TitleFix.Size = UDim2.new(1, 0, 0, 10)
+TitleFix.Position = UDim2.new(0, 0, 1, -10)
+TitleFix.BackgroundColor3 = Color3.fromRGB(26, 26, 26)
+TitleFix.BackgroundTransparency = 0.25
+TitleFix.BorderSizePixel = 0
+TitleFix.Parent = TitleBar
+
+-- Title
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, -42, 1, 0)
+Title.Position = UDim2.new(0, 11, 0, 0)
+Title.BackgroundTransparency = 1
+Title.Text = "tuzzy | scripts 🪖"
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 13
+Title.TextColor3 = Color3.fromRGB(240, 240, 240)
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.Parent = TitleBar
+
+-- Minimize
+local MinimizeBtn = Instance.new("TextButton")
+MinimizeBtn.Size = UDim2.new(0, 23, 0, 23)
+MinimizeBtn.Position = UDim2.new(1, -27, 0, 4)
+MinimizeBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+MinimizeBtn.Text = "−"
+MinimizeBtn.Font = Enum.Font.GothamBold
+MinimizeBtn.TextSize = 17
+MinimizeBtn.TextColor3 = Color3.fromRGB(230, 230, 230)
+MinimizeBtn.BorderSizePixel = 0
+MinimizeBtn.Parent = TitleBar
+
+local MinCorner = Instance.new("UICorner")
+MinCorner.CornerRadius = UDim.new(0, 5)
+MinCorner.Parent = MinimizeBtn
+
+-- Content
+local Content = Instance.new("Frame")
+Content.Size = UDim2.new(1, -18, 1, -40)
+Content.Position = UDim2.new(0, 9, 0, 36)
+Content.BackgroundTransparency = 1
+Content.Parent = MainFrame
+
+-- Botón Paintball
+local ToggleButton = Instance.new("TextButton")
+ToggleButton.Size = UDim2.new(1, 0, 0, 34)
+ToggleButton.Position = UDim2.new(0, 0, 0, 7)
+ToggleButton.Text = "PAINTBALL: OFF"
+ToggleButton.Font = Enum.Font.GothamBold
+ToggleButton.TextSize = 13
+ToggleButton.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+ToggleButton.BackgroundTransparency = 0.15
+ToggleButton.TextColor3 = Color3.fromRGB(235, 235, 235)
+ToggleButton.BorderSizePixel = 0
+ToggleButton.Parent = Content
+
+local ToggleCorner = Instance.new("UICorner")
+ToggleCorner.CornerRadius = UDim.new(0, 7)
+ToggleCorner.Parent = ToggleButton
+
+-- Logic
+local isActive = false
+local isMinimized = false
+local connection
+local originalSize = MainFrame.Size
+
+local function stopSpam()
+    if connection then
+        connection:Disconnect()
+        connection = nil
+    end
+end
+
+local function startSpam()
+    stopSpam()
+    connection = RunService.Heartbeat:Connect(function()
+        local backpack = LocalPlayer:FindFirstChild("Backpack")
+        if not backpack then return end
+
+        local gun = backpack:FindFirstChild("Paintball Gun")
+        if not gun then return end
+
+        local character = LocalPlayer.Character
+        if not character then return end
+
+        local humanoid = character:FindFirstChildWhichIsA("Humanoid")
+        if not humanoid then return end
+
+        humanoid:EquipTool(gun)
+
+        pcall(function()
+            UseItemRemote:FireServer()
+        end)
+    end)
+end
+
+ToggleButton.MouseButton1Click:Connect(function()
+    isActive = not isActive
+
+    if isActive then
+        ToggleButton.Text = "PAINTBALL: ON"
+        ToggleButton.BackgroundColor3 = Color3.fromRGB(245, 245, 245)
+        ToggleButton.TextColor3 = Color3.fromRGB(15, 15, 15)
+        startSpam()
+    else
+        ToggleButton.Text = "PAINTBALL: OFF"
+        ToggleButton.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+        ToggleButton.TextColor3 = Color3.fromRGB(235, 235, 235)
+        stopSpam()
+    end
+end)
+
+MinimizeBtn.MouseButton1Click:Connect(function()
+    isMinimized = not isMinimized
+
+    if isMinimized then
+        Content.Visible = false
+        MainFrame:TweenSize(UDim2.new(0, 238, 0, 31), Enum.EasingDirection.Out, Enum.EasingStyle.Quad, 0.22, true)
+        MinimizeBtn.Text = "+"
+    else
+        Content.Visible = true
+        MainFrame:TweenSize(originalSize, Enum.EasingDirection.Out, Enum.EasingStyle.Quad, 0.22, true)
+        MinimizeBtn.Text = "−"
+    end
+end)
+
+LocalPlayer.CharacterAdded:Connect(function()
+    task.wait(0.8)
+    if isActive then
+        startSpam()
+    end
+end)
+
+print("tuzzy | scripts loaded")
